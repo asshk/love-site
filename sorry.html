@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You...</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: 'Georgia', serif;
+background: linear-gradient(135deg,#1a1a1a,#2b2b2b);
+color:white;
+text-align:center;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+#text{
+font-size:22px;
+max-width:600px;
+line-height:1.6;
+opacity:0;
+transition:2s;
+}
+
+button{
+margin-top:30px;
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Hey…</h2>
+
+<div id="text"></div>
+
+<button onclick="start()">Tap here…</button>
+
+<script>
+
+let message = [
+"I know this wasn’t funny the way I thought it would be…",
+"I crossed a line, even if I didn’t mean to.",
+"And I hate the thought that it made you feel bad…",
+"",
+"You mean more to me than a joke,",
+"more than a moment of being funny…",
+"",
+"I don’t want to be someone who hurts you,",
+"I want to be someone who makes you smile, feel safe…",
+"",
+"So this isn’t just a sorry…",
+"it’s me realizing I should do better for you.",
+"",
+"If you're still a little upset, I understand…",
+"I’ll be right here, not forcing anything.",
+"",
+"But if you can…",
+"just come back with that smile I like 🙂"
+];
+
+let i = 0;
+
+function start(){
+document.querySelector("button").style.display="none";
+let textDiv = document.getElementById("text");
+textDiv.style.opacity = 1;
+
+let interval = setInterval(() => {
+if(i < message.length){
+textDiv.innerHTML += message[i] + "<br>";
+i++;
+} else {
+clearInterval(interval);
+}
+}, 1500);
+}
+
+</script>
+
+</body>
+</html>
